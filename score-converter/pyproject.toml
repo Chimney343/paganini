@@ -1,0 +1,44 @@
+[project]
+name = "score-converter"
+version = "0.1.0"
+description = "Convert sheet music images to MIDI via optical music recognition"
+requires-python = ">=3.11"
+
+[project.scripts]
+score-converter = "score_converter.adapters.cli:cli"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "score_converter", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+typer = { version = ">=0.12", extras = ["all"] }
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+rich = ">=13.0"
+oemer = "^0.1.8"
+music21 = "^9.7"
+onnxruntime = ">=1.16"
+pymupdf = ">=1.23"  # PDF → per-page image rasterisation
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-mock = "^3.12"
+syrupy = "^4.0"
+ruff = ">=0.3"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: marks tests as slow (deselect with '-m \"not slow\"')"]
+addopts = "-m 'not slow'"
