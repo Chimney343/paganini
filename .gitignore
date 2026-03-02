@@ -1,0 +1,56 @@
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ── Virtual environments ────────────────────────────────────────
+.venv/
+venv/
+ENV/
+
+# ── Poetry ──────────────────────────────────────────────────────
+poetry.lock
+
+# ── Environment / secrets ───────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── IDE / editor ────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS artifacts ────────────────────────────────────────────────
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Testing / coverage ─────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Agent / copilot artifacts ───────────────────────────────────
+.agents/
+compass_artifact_*.md
+skills-lock.json
+
+# ── ML model checkpoints (downloaded by oemer at runtime) ───────
+*.onnx
+*.h5
+*.pb
+
+# ── Converter output (generated files) ─────────────────────────
+recesit_out/
+output/
